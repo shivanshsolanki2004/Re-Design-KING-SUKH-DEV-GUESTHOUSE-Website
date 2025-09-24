@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingsukh Guest House | Premium Accommodation in Baranti, Purulia</title>
+    <meta name="description" content="Experience nature's tranquility at Kingsukh Guest House near Baranti Dam. Enjoy comfortable rooms, delicious meals, and warm hospitality in Purulia, West Bengal.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light-light text-text-light dark:bg-light-dark dark:text-text-dark font-sans transition-colors duration-300">
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-dark-dark/90 backdrop-blur-sm shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="#" class="text-2xl font-bold text-primary-light dark:text-primary-dark font-serif flex items-center">
+                    <span class="text-3xl mr-1">🏡</span>
+                    <span class="en-text">Kingsukh</span>
+                    <span class="hi-text hidden">किंगसुख</span>
+                </a>
+                <span class="ml-2 text-sm text-secondary-light dark:text-secondary-dark en-text">Guest House</span>
+                <span class="ml-2 text-sm text-secondary-light dark:text-secondary-dark hi-text hidden">गेस्ट हाउस</span>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button id="language-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
+                    <span class="en-text">EN</span>
+                    <span class="hi-text hidden">HI</span>
+                </button>
+                
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-700">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                
+                <div class="hidden md:flex space-x-2">
+                    <a href="#login" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium px-4 py-2 en-text">
+                        Login
+                    </a>
+                    <a href="#login" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium px-4 py-2 hi-text hidden">
+                        लॉगिन
+                    </a>
+                    <a href="#signup" class="bg-primary-light/10 dark:bg-primary-dark/10 hover:bg-primary-light/20 dark:hover:bg-primary-dark/20 text-primary-light dark:text-primary-dark px-4 py-2 rounded-md transition font-medium en-text">
+                        Sign Up
+                    </a>
+                    <a href="#signup" class="bg-primary-light/10 dark:bg-primary-dark/10 hover:bg-primary-light/20 dark:hover:bg-primary-dark/20 text-primary-light dark:text-primary-dark px-4 py-2 rounded-md transition font-medium hi-text hidden">
+                        साइन अप
+                    </a>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group en-text">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#home" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group hi-text hidden">
+                        होम
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group en-text">
+                        About
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group hi-text hidden">
+                        हमारे बारे में
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#rooms" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group en-text">
+                        Rooms
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#rooms" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group hi-text hidden">
+                        कमरे
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#gallery" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group en-text">
+                        Gallery
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#gallery" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group hi-text hidden">
+                        गैलरी
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group en-text">
+                        Contact
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium relative group hi-text hidden">
+                        संपर्क
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-light dark:bg-primary-dark transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </nav>
+                
+                <div class="hidden md:block">
+                    <a href="#book" class="bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-2 rounded-md transition font-medium shadow-lg hover:shadow-xl en-text">
+                        <i class="fas fa-calendar-check mr-2"></i>BOOK NOW
+                    </a>
+                    <a href="#book" class="bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-2 rounded-md transition font-medium shadow-lg hover:shadow-xl hi-text hidden">
+                        <i class="fas fa-calendar-check mr-2"></i>बुक करें
+                    </a>
+                </div>
+            </div>
+            
+            <button id="mobile-menu-button" class="md:hidden text-text-light dark:text-text-dark">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-dark-dark/95 backdrop-blur-sm py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 en-text">Home</a>
+                <a href="#home" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 hi-text hidden">होम</a>
+                <a href="#about" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 en-text">About</a>
+                <a href="#about" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 hi-text hidden">हमारे बारे में</a>
+                <a href="#rooms" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 en-text">Rooms</a>
+                <a href="#rooms" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 hi-text hidden">कमरे</a>
+                <a href="#gallery" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 en-text">Gallery</a>
+                <a href="#gallery" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 hi-text hidden">गैलरी</a>
+                <a href="#contact" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 en-text">Contact</a>
+                <a href="#contact" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 border-b border-gray-100 dark:border-gray-700 hi-text hidden">संपर्क</a>
+                
+                <div class="pt-2 border-t border-gray-100 dark:border-gray-700">
+                    <a href="#login" class="block text-center text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 en-text">
+                        Login
+                    </a>
+                    <a href="#login" class="block text-center text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition font-medium py-2 hi-text hidden">
+                        लॉगिन
+                    </a>
+                    <a href="#signup" class="block text-center bg-primary-light/10 dark:bg-primary-dark/10 hover:bg-primary-light/20 dark:hover:bg-primary-dark/20 text-primary-light dark:text-primary-dark px-4 py-3 rounded-md transition font-medium mt-2 en-text">
+                        Sign Up
+                    </a>
+                    <a href="#signup" class="block text-center bg-primary-light/10 dark:bg-primary-dark/10 hover:bg-primary-light/20 dark:hover:bg-primary-dark/20 text-primary-light dark:text-primary-dark px-4 py-3 rounded-md transition font-medium mt-2 hi-text hidden">
+                        साइन अप
+                    </a>
+                </div>
+                
+                <a href="#book" class="bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-4 py-3 rounded-md text-center transition font-medium mt-2 en-text">
+                    <i class="fas fa-calendar-check mr-2"></i>BOOK NOW
+                </a>
+                <a href="#book" class="bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-4 py-3 rounded-md text-center transition font-medium mt-2 hi-text hidden">
+                    <i class="fas fa-calendar-check mr-2"></i>बुक करें
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-bg h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-light/80 dark:from-dark-dark/80 via-transparent to-transparent z-0"></div>
+        <div class="container mx-auto px-4 text-center relative z-10 animate-fade-in">
+            <h2 class="text-xl md:text-2xl mb-4 font-medium tracking-widest en-text">Simple • Unique • Friendly</h2>
+            <h2 class="text-xl md:text-2xl mb-4 font-medium tracking-widest hi-text hidden">सरल • अनोखा • मित्रवत</h2>
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight animate-slide-up" style="animation-delay: 0.2s">
+                <span class="en-text">Make Yourself At Home<br>In Our Guest House</span>
+                <span class="hi-text hidden">हमारे गेस्ट हाउस में<br>अपने आप को घर जैसा महसूस करें</span>
+            </h1>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-slide-up" style="animation-delay: 0.4s">
+                <a href="#book" class="bg-primary-light dark:bg-primary-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-dark-light dark:hover:text-dark-dark text-white px-8 py-3 rounded-md text-lg font-medium transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 en-text">
+                    <i class="fas fa-calendar-check mr-2"></i>BOOK NOW
+                </a>
+                <a href="#book" class="bg-primary-light dark:bg-primary-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-dark-light dark:hover:text-dark-dark text-white px-8 py-3 rounded-md text-lg font-medium transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 hi-text hidden">
+                    <i class="fas fa-calendar-check mr-2"></i>बुक करें
+                </a>
+                <a href="#rooms" class="bg-transparent border-2 border-white hover:bg-white hover:text-dark-light dark:hover:text-dark-dark text-white px-8 py-3 rounded-md text-lg font-medium transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 en-text">
+                    <i class="fas fa-door-open mr-2"></i>EXPLORE ROOMS
+                </a>
+                <a href="#rooms" class="bg-transparent border-2 border-white hover:bg-white hover:text-dark-light dark:hover:text-dark-dark text-white px-8 py-3 rounded-md text-lg font-medium transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 hi-text hidden">
+                    <i class="fas fa-door-open mr-2"></i>कमरे देखें
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-10 w-16 h-16 bg-accent-light dark:bg-accent-dark rounded-full opacity-20 animate-floating" style="animation-delay: 0.2s"></div>
+        <div class="absolute top-1/4 right-20 w-12 h-12 bg-accent-light dark:bg-accent-dark rounded-full opacity-15 animate-floating" style="animation-delay: 0.4s"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-8 h-8 bg-accent-light dark:bg-accent-dark rounded-full opacity-10 animate-floating" style="animation-delay: 0.6s"></div>
+    </section>
+
+    <section id="about" class="py-20 bg-white dark:bg-dark-light relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-accent-light/10 dark:bg-accent-dark/10 rounded-full"></div>
+        <div class="absolute -left-20 bottom-20 w-80 h-80 bg-primary-light/5 dark:bg-primary-dark/5 rounded-full"></div>
+        
+        <div class="container mx-auto px-4 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 en-text">About Us</h2>
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 hi-text hidden">हमारे बारे में</h2>
+                <h3 class="font-serif text-3xl md:text-4xl font-bold text-text-light dark:text-text-dark mb-4 relative inline-block">
+                    <span class="en-text">The Best Holidays Start Here!</span>
+                    <span class="hi-text hidden">सबसे अच्छी छुट्टियाँ यहीं से शुरू होती हैं!</span>
+                    <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-0.5 bg-accent-light dark:bg-accent-dark"></span>
+                </h3>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12 animate-slide-up">
+                    <p class="text-secondary-light dark:text-secondary-dark mb-6 text-lg leading-relaxed en-text">
+                        Embark on a tranquil journey at our Kingsukh Guest House, enveloped by the scenic allure of Biharinath Hill, Baranti Hill, Susunia Hill, Joychandi Hill, Garhpanchkot, Baranti Dam, Maithon Dam, and the captivating Panchat Dam.
+                    </p>
+                    <p class="text-secondary-light dark:text-secondary-dark mb-6 text-lg leading-relaxed hi-text hidden">
+                        हमारे किंगसुख गेस्ट हाउस में एक शांत यात्रा शुरू करें, जो बिहारीनाथ हिल, बरांटी हिल, सुसुनिया हिल, जोयचंडी हिल, गढ़पंचकोट, बरांटी डैम, मैथन डैम और मनोरम पंचत डैम के मनोरम आकर्षण से घिरा हुआ है।
+                    </p>
+                    <p class="text-secondary-light dark:text-secondary-dark mb-8 text-lg leading-relaxed en-text">
+                        Revel in the embrace of comfort, relish delightful meals, and unwind in our verdant garden oasis. Your ideal retreat beckons, promising a harmonious blend of nature's beauty and heartfelt hospitality. Explore the hidden gems of Purulia, creating memories that linger long after your stay.
+                    </p>
+                    <p class="text-secondary-light dark:text-secondary-dark mb-8 text-lg leading-relaxed hi-text hidden">
+                        आराम की गोद में आनंद लें, स्वादिष्ट भोजन का आनंद लें और हमारे हरे-भरे बगीचे के नखलिस्तान में आराम करें। आपका आदर्श निवास स्थान प्रकृति की सुंदरता और हार्दिक आतिथ्य का एक सामंजस्यपूर्ण मिश्रण प्रदान करता है। पुरुलिया के छिपे हुए रत्नों का पता लगाएं, ऐसी यादें बनाएं जो आपके ठहरने के बाद लंबे समय तक बनी रहें।
+                    </p>
+                    
+                    <div class="bg-light-light dark:bg-dark-light p-6 rounded-lg border border-accent-light/30 dark:border-accent-dark/30 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-primary-light/10 dark:bg-primary-dark/10 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-primary-light dark:text-primary-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-text-light dark:text-text-dark en-text">Address</h4>
+                                <h4 class="font-medium text-text-light dark:text-text-dark hi-text hidden">पता</h4>
+                                <p class="text-secondary-light dark:text-secondary-dark">Beside Barshal Water Tank, Manpur, Barhanti, West Bengal 723156</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-primary-light/10 dark:bg-primary-dark/10 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-primary-light dark:text-primary-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-text-light dark:text-text-dark en-text">Contact us</h4>
+                                <h4 class="font-medium text-text-light dark:text-text-dark hi-text hidden">संपर्क करें</h4>
+                                <p class="text-secondary-light dark:text-secondary-dark">+91 9007062180</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#book" class="mt-8 inline-block bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-8 py-3 rounded-md text-lg font-medium transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 en-text">
+                        <i class="fas fa-calendar-check mr-2"></i>BOOK YOUR STAY
+                    </a>
+                    <a href="#book" class="mt-8 inline-block bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-8 py-3 rounded-md text-lg font-medium transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 hi-text hidden">
+                        <i class="fas fa-calendar-check mr-2"></i>अपना स्टे बुक करें
+                    </a>
+                </div>
+                
+                <div class="lg:w-1/2 animate-slide-up" style="animation-delay: 0.2s">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2">
+                            <img src="large.jpg" alt="Baranti Dam" class="rounded-lg shadow-xl w-full h-60 object-cover">
+                        </div>
+                        <div>
+                            <img src="service.jpg" alt="Service" class="rounded-lg shadow-xl w-full h-48 object-cover">
+                        </div>
+                        <div>
+                            <img src="palash.webp" alt="Ayodhya Hills" class="rounded-lg shadow-xl w-full h-48 object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rooms" class="py-20 bg-light-light dark:bg-dark-dark relative overflow-hidden">
+        <div class="absolute -left-20 -top-20 w-64 h-64 bg-accent-light/10 dark:bg-accent-dark/10 rounded-full"></div>
+        <div class="absolute -right-20 bottom-20 w-80 h-80 bg-primary-light/5 dark:bg-primary-dark/5 rounded-full"></div>
+        
+        <div class="container mx-auto px-4 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 en-text">Our Living Room</h2>
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 hi-text hidden">हमारे कमरे</h2>
+                <h3 class="font-serif text-3xl md:text-4xl font-bold text-text-light dark:text-text-dark mb-4 relative inline-block">
+                    <span class="en-text">The Most Memorable Rest Time Starts Here</span>
+                    <span class="hi-text hidden">सबसे यादगार आराम का समय यहीं से शुरू होता है</span>
+                    <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-0.5 bg-accent-light dark:bg-accent-dark"></span>
+                </h3>
+                <p class="text-secondary-light dark:text-secondary-dark max-w-2xl mx-auto en-text">Choose from our variety of comfortable and well-appointed rooms designed for your relaxation.</p>
+                <p class="text-secondary-light dark:text-secondary-dark max-w-2xl mx-auto hi-text hidden">अपने आराम के लिए डिज़ाइन किए गए हमारे विभिन्न आरामदायक और सुसज्जित कमरों में से चुनें।</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 animate-slide-up">
+                <div class="room-card bg-white dark:bg-dark-light rounded-xl overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="small.jpg" alt="Cozy Haven Room" class="w-full h-full object-cover transition duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded-full text-sm font-medium en-text">Most Popular</span>
+                            <span class="bg-primary-light dark:bg-primary-dark text-white px-3 py-1 rounded-full text-sm font-medium hi-text hidden">सबसे लोकप्रिय</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-serif text-2xl font-bold text-text-light dark:text-text-dark en-text">Cozy Haven Room</h3>
+                            <h3 class="font-serif text-2xl font-bold text-text-light dark:text-text-dark hi-text hidden">आरामदायक हेवन रूम</h3>
+                            <span class="text-primary-light dark:text-primary-dark font-medium text-lg">₹1000<span class="text-sm text-secondary-light dark:text-secondary-dark">/night</span></span>
+                        </div>
+                        <p class="text-secondary-light dark:text-secondary-dark mb-6 en-text">Escape to comfort in our Cozy Haven Room, a snug retreat designed for intimate relaxation.</p>
+                        <p class="text-secondary-light dark:text-secondary-dark mb-6 hi-text hidden">हमारे कोजी हेवन रूम में आराम की दुनिया में पहुंचें, जो अंतरंग विश्राम के लिए डिज़ाइन किया गया एक आरामदायक निवास स्थान है।</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30 en-text">1 Bed</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30 hi-text hidden">1 बेड</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30 en-text">2 Guests</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30 hi-text hidden">2 मेहमान</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30">Free WiFi</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30">AC</span>
+                        </div>
+                        <a href="#book" class="block w-full text-center bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-md transition font-medium shadow hover:shadow-lg en-text">
+                            BOOK NOW
+                        </a>
+                        <a href="#book" class="block w-full text-center bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-md transition font-medium shadow hover:shadow-lg hi-text hidden">
+                            बुक करें
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="room-card bg-white dark:bg-dark-light rounded-xl overflow-hidden">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="large.jpg" alt="Spacious Serenity Suite" class="w-full h-full object-cover transition duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="bg-secondary-light dark:bg-secondary-dark text-white px-3 py-1 rounded-full text-sm font-medium en-text">Best Value</span>
+                            <span class="bg-secondary-light dark:bg-secondary-dark text-white px-3 py-1 rounded-full text-sm font-medium hi-text hidden">सर्वोत्तम मूल्य</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-serif text-2xl font-bold text-text-light dark:text-text-dark en-text">Spacious Serenity Suite</h3>
+                            <h3 class="font-serif text-2xl font-bold text-text-light dark:text-text-dark hi-text hidden">विशाल सेरेनिटी सुइट</h3>
+                            <span class="text-primary-light dark:text-primary-dark font-medium text-lg">₹1500<span class="text-sm text-secondary-light dark:text-secondary-dark">/night</span></span>
+                        </div>
+                        <p class="text-secondary-light dark:text-secondary-dark mb-6 en-text">Indulge in luxury and ample space in our Spacious Serenity Suite, where tranquility meets roomy elegance.</p>
+                        <p class="text-secondary-light dark:text-secondary-dark mb-6 hi-text hidden">हमारे विशाल सेरेनिटी सुइट में विलासिता और पर्याप्त जगह का आनंद लें, जहां शांति विशाल सुंदरता से मिलती है।</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30 en-text">1 King Bed</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30 hi-text hidden">1 किंग बेड</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30 en-text">2-3 Guests</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30 hi-text hidden">2-3 मेहमान</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30">Free WiFi</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30">AC</span>
+                            <span class="bg-light-light dark:bg-dark-light text-text-light dark:text-text-dark text-xs px-3 py-1 rounded-full border border-accent-light/30 dark:border-accent-dark/30">TV</span>
+                        </div>
+                        <a href="#book" class="block w-full text-center bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-md transition font-medium shadow hover:shadow-lg en-text">
+                            BOOK NOW
+                        </a>
+                        <a href="#book" class="block w-full text-center bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-md transition font-medium shadow hover:shadow-lg hi-text hidden">
+                            बुक करें
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 bg-white dark:bg-dark-light relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-accent-light/10 dark:bg-accent-dark/10 rounded-full"></div>
+        <div class="absolute -left-20 bottom-20 w-80 h-80 bg-primary-light/5 dark:bg-primary-dark/5 rounded-full"></div>
+        
+        <div class="container mx-auto px-4 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 en-text">Services</h2>
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 hi-text hidden">सेवाएं</h2>
+                <h3 class="font-serif text-3xl md:text-4xl font-bold text-text-light dark:text-text-dark mb-4 relative inline-block">
+                    <span class="en-text">Strive Only For The Best</span>
+                    <span class="hi-text hidden">केवल सर्वश्रेष्ठ के लिए प्रयास करें</span>
+                    <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-0.5 bg-accent-light dark:bg-accent-dark"></span>
+                </h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 animate-slide-up">
+                <div class="service-card p-8 rounded-xl text-center border border-accent-light/20 dark:border-accent-dark/20">
+                    <div class="text-primary-light dark:text-primary-dark text-4xl mb-6">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="font-medium text-text-light dark:text-text-dark mb-3 text-lg en-text">High Class Security</h4>
+                    <h4 class="font-medium text-text-light dark:text-text-dark mb-3 text-lg hi-text hidden">उच्च श्रेणी की सुरक्षा</h4>
+                    <p class="text-secondary-light dark:text-secondary-dark text-sm en-text">24/7 security surveillance for your peace of mind throughout your stay</p>
+                    <p class="text-secondary-light dark:text-secondary-dark text-sm hi-text hidden">आपके पूरे प्रवास के दौरान मन की शांति के लिए 24/7 सुरक्षा निगरानी</p>
+                </div>
+                
+                <div class="service-card p-8 rounded-xl text-center border border-accent-light/20 dark:border-accent-dark/20">
+                    <div class="text-primary-light dark:text-primary-dark text-4xl mb-6">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h4 class="font-medium text-text-light dark:text-text-dark mb-3 text-lg en-text">24 Hours Room Service</h4>
+                    <h4 class="font-medium text-text-light dark:text-text-dark mb-3 text-lg hi-text hidden">24 घंटे का कमरा सेवा</h4>
+                    <p class="text-secondary-light dark:text-secondary-dark text-sm en-text">Round-the-clock service to cater to all your needs at any time</p>
+                    <p class="text-secondary-light dark:text-secondary-dark text-sm hi-text hidden">किसी भी समय आपकी सभी जरूरतों को पूरा करने के लिए चौबीसों घंटे सेवा</p>
+                </div>
+                
+                <div class="service-card p-8 rounded-xl text-center border border-accent-light/20 dark:border-accent-dark/20">
+                    <div class="text-primary-light dark:text-primary-dark text-4xl mb-6">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h4 class="font-medium text-text-light dark:text-text-dark mb-3 text-lg en-text">Restaurant</h4>
+                    <h4 class="font-medium text-text-light dark:text-text-dark mb-3 text-lg hi-text hidden">रेस्तरां</h4>
+                    <p class="text-secondary-light dark:text-secondary-dark text-sm en-text">Delicious local and continental cuisine prepared with fresh ingredients</p>
+                    <p class="text-secondary-light dark:text-secondary-dark text-sm hi-text hidden">ताजा सामग्री से तैयार स्वादिष्ट स्थानीय और कॉन्टिनेंटल व्यंजन</p>
+                </div>
+                
+                <div class="service-card p-8 rounded-xl text-center border border-accent-light/20 dark:border-accent-dark/20">
+                    <div class="text-primary-light dark:text-primary-dark text-4xl mb-6">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h4 class="font-medium text-text-light dark:text-text-dark mb-3 text-lg en-text">Tourist Guide Support</h4>
+                    <h4 class="font-medium text-text-light dark:text-text-dark mb-3 text-lg hi-text hidden">पर्यटक गाइड सहायता</h4>
+                    <p class="text-secondary-light dark:text-secondary-dark text-sm en-text">Expert guidance to explore local attractions and hidden gems</p>
+                    <p class="text-secondary-light dark:text-secondary-dark text-sm hi-text hidden">स्थानीय आकर्षणों और छिपे हुए रत्नों का पता लगाने के लिए विशेषज्ञ मार्गदर्शन</p>
+                </div>
+            </div>
+            
+            <div class="bg-primary-light dark:bg-primary-dark text-white rounded-xl p-10 text-center shadow-xl animate-slide-up" style="animation-delay: 0.2s">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-serif text-4xl font-bold mb-3">100+</h3>
+                        <p class="text-accent-light dark:text-accent-dark font-medium en-text">Bookings Completed</p>
+                        <p class="text-accent-light dark:text-accent-dark font-medium hi-text hidden">बुकिंग पूर्ण</p>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-4xl font-bold mb-3">150+</h3>
+                        <p class="text-accent-light dark:text-accent-dark font-medium en-text">Happy Customers</p>
+                        <p class="text-accent-light dark:text-accent-dark font-medium hi-text hidden">संतुष्ट ग्राहक</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-20 bg-light-light dark:bg-dark-dark relative overflow-hidden">
+        <div class="absolute -left-20 -top-20 w-64 h-64 bg-accent-light/10 dark:bg-accent-dark/10 rounded-full"></div>
+        <div class="absolute -right-20 bottom-20 w-80 h-80 bg-primary-light/5 dark:bg-primary-dark/5 rounded-full"></div>
+        
+        <div class="container mx-auto px-4 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 en-text">Gallery</h2>
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 hi-text hidden">गैलरी</h2>
+                <h3 class="font-serif text-3xl md:text-4xl font-bold text-text-light dark:text-text-dark mb-4 relative inline-block">
+                    <span class="en-text">Explore Our Beautiful Guest House</span>
+                    <span class="hi-text hidden">हमारे सुंदर गेस्ट हाउस का अन्वेषण करें</span>
+                    <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-0.5 bg-accent-light dark:bg-accent-dark"></span>
+                </h3>
+                <p class="text-secondary-light dark:text-secondary-dark max-w-2xl mx-auto en-text">A visual journey through our facilities and the breathtaking surroundings</p>
+                <p class="text-secondary-light dark:text-secondary-dark max-w-2xl mx-auto hi-text hidden">हमारी सुविधाओं और लुभावने परिवेश के माध्यम से एक दृश्य यात्रा</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 animate-slide-up">
+                <div class="gallery-item">
+                    <img src="out.jpg" alt="Guest House View" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="large.jpg" alt="Guest House Room" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="recep.jpg" alt="Reception Area" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="flower.jpg" alt="Garden Area" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="small.jpg" alt="Guest House Exterior" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="service.jpg" alt="Guest House Service" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="baranti.webp" alt="Baranti Dam" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="mithonDam.webp" alt="Maithon Dam" class="w-full h-48 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white dark:bg-dark-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 en-text">Our Location</h2>
+                <h2 class="text-sm uppercase tracking-widest text-secondary-light dark:text-secondary-dark mb-3 hi-text hidden">हमारा स्थान</h2>
+                <h3 class="font-serif text-3xl md:text-4xl font-bold text-text-light dark:text-text-dark mb-4 relative inline-block">
+                    <span class="en-text">Find Your Way To Serenity</span>
+                    <span class="hi-text hidden">शांति का रास्ता खोजें</span>
+                    <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-16 h-0.5 bg-accent-light dark:bg-accent-dark"></span>
+                </h3>
+                <p class="text-secondary-light dark:text-secondary-dark max-w-2xl mx-auto en-text">Conveniently located beside Barshal Water Tank with easy access to local attractions</p>
+                <p class="text-secondary-light dark:text-secondary-dark max-w-2xl mx-auto hi-text hidden">स्थानीय आकर्षणों तक आसान पहुंच के साथ बरशाल वाटर टैंक के बगल में सुविधाजनक स्थान</p>
+            </div>
+            
+            <div class="map-container animate-slide-up" id="location-map"></div>
+            
+            <div class="mt-8 text-center">
+                <a href="https://maps.google.com/maps?q=23.5833,86.8333" 
+                   target="_blank" 
+                   class="inline-block bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-md font-medium transition shadow hover:shadow-lg en-text">
+                    <i class="fas fa-directions mr-2"></i>GET DIRECTIONS
+                </a>
+                <a href="https://maps.google.com/maps?q=23.5833,86.8333" 
+                   target="_blank" 
+                   class="inline-block bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-md font-medium transition shadow hover:shadow-lg hi-text hidden">
+                    <i class="fas fa-directions mr-2"></i>दिशा-निर्देश प्राप्त करें
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-light-light dark:bg-dark-dark relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-accent-light/10 dark:bg-accent-dark/10 rounded-full"></div>
+        <div class="absolute -left-20 bottom-20 w-80 h-80 bg-primary-light/5 dark:bg-primary-dark/5 rounded-full"></div>
+        
+        <div class="container mx-auto px-4 relative">
+            <div class="flex flex-col lg:flex-row">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12 animate-slide-up">
+                    <h2 class="font-serif text-3xl font-bold text-text-light dark:text-text-dark mb-8 en-text">Contact Info</h2>
+                    <h2 class="font-serif text-3xl font-bold text-text-light dark:text-text-dark mb-8 hi-text hidden">संपर्क जानकारी</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start">
+                            <div class="bg-primary-light/10 dark:bg-primary-dark/10 p-3 rounded-full mr-6">
+                                <i class="fas fa-map-marker-alt text-primary-light dark:text-primary-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-text-light dark:text-text-dark mb-2 text-lg en-text">Address</h4>
+                                <h4 class="font-medium text-text-light dark:text-text-dark mb-2 text-lg hi-text hidden">पता</h4>
+                                <p class="text-secondary-light dark:text-secondary-dark">Beside Barshal Water Tank,<br>Manpur, Barhanti,<br>West Bengal 723156</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary-light/10 dark:bg-primary-dark/10 p-3 rounded-full mr-6">
+                                <i class="fas fa-envelope text-primary-light dark:text-primary-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-text-light dark:text-text-dark mb-2 text-lg en-text">Email</h4>
+                                <h4 class="font-medium text-text-light dark:text-text-dark mb-2 text-lg hi-text hidden">ईमेल</h4>
+                                <p class="text-secondary-light dark:text-secondary-dark">kkghosh0099@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary-light/10 dark:bg-primary-dark/10 p-3 rounded-full mr-6">
+                                <i class="fas fa-phone-alt text-primary-light dark:text-primary-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-text-light dark:text-text-dark mb-2 text-lg en-text">Phone</h4>
+                                <h4 class="font-medium text-text-light dark:text-text-dark mb-2 text-lg hi-text hidden">फोन</h4>
+                                <p class="text-secondary-light dark:text-secondary-dark">+91 9007062180</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-medium text-text-light dark:text-text-dark mb-4 text-lg en-text">Connect With Us</h4>
+                            <h4 class="font-medium text-text-light dark:text-text-dark mb-4 text-lg hi-text hidden">हमसे जुड़ें</h4>
+                            <div class="flex space-x-5">
+                                <a href="#" class="social-icon text-text-light dark:text-text-dark text-xl">
+                                    <img src="facebook.png" alt="Facebook" class="h-8 w-8">
+                                </a>
+                                <a href="#" class="social-icon text-text-light dark:text-text-dark text-xl">
+                                    <img src="instagram.png" alt="Instagram" class="h-8 w-8">
+                                </a>
+                                <a href="#" class="social-icon text-text-light dark:text-text-dark text-xl">
+                                    <img src="youtube.png" alt="YouTube" class="h-8 w-8">
+                                </a>
+                                <a href="#" class="social-icon text-text-light dark:text-text-dark text-xl">
+                                    <img src="twitter.png" alt="Twitter" class="h-8 w-8">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 animate-slide-up" style="animation-delay: 0.2s">
+                    <h3 class="font-serif text-3xl font-bold text-text-light dark:text-text-dark mb-8 en-text">Send a Message</h3>
+                    <h3 class="font-serif text-3xl font-bold text-text-light dark:text-text-dark mb-8 hi-text hidden">संदेश भेजें</h3>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="first-name" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">First Name</label>
+                                <label for="first-name" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">पहला नाम</label>
+                                <input type="text" id="first-name" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                            </div>
+                            <div>
+                                <label for="last-name" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Last Name</label>
+                                <label for="last-name" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">उपनाम</label>
+                                <input type="text" id="last-name" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Email Address</label>
+                                <label for="email" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">ईमेल पता</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                            </div>
+                            <div>
+                                <label for="mobile" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Mobile Number</label>
+                                <label for="mobile" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">मोबाइल नंबर</label>
+                                <input type="tel" id="mobile" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Write your message here...</label>
+                            <label for="message" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">अपना संदेश यहाँ लिखें...</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-4 rounded-lg font-medium transition shadow-lg hover:shadow-xl en-text">
+                            SEND MESSAGE
+                        </button>
+                        <button type="submit" class="w-full bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-4 rounded-lg font-medium transition shadow-lg hover:shadow-xl hi-text hidden">
+                            संदेश भेजें
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="book" class="py-20 bg-dark-light dark:bg-dark-dark text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-primary-light dark:bg-primary-dark rounded-xl shadow-2xl p-10 animate-slide-up">
+                <div class="text-center mb-10">
+                    <h2 class="font-serif text-3xl font-bold mb-3 en-text">Book Your Stay</h2>
+                    <h2 class="font-serif text-3xl font-bold mb-3 hi-text hidden">अपना स्टे बुक करें</h2>
+                    <p class="text-accent-light dark:text-accent-dark max-w-2xl mx-auto en-text">Fill out the form below to check availability and make a reservation at Kingsukh Guest House</p>
+                    <p class="text-accent-light dark:text-accent-dark max-w-2xl mx-auto hi-text hidden">किंगसुख गेस्ट हाउस में उपलब्धता जांचने और आरक्षण करने के लिए नीचे दिए गए फॉर्म को भरें</p>
+                </div>
+                
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="book-check-in" class="block text-sm font-medium mb-2 en-text">Check-in Date</label>
+                            <label for="book-check-in" class="block text-sm font-medium mb-2 hi-text hidden">चेक-इन तिथि</label>
+                            <input type="date" id="book-check-in" class="w-full px-4 py-3 border border-accent-light dark:border-accent-dark rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-light dark:focus:ring-accent-dark bg-dark-light dark:bg-dark-dark text-white">
+                        </div>
+                        <div>
+                            <label for="book-check-out" class="block text-sm font-medium mb-2 en-text">Check-out Date</label>
+                            <label for="book-check-out" class="block text-sm font-medium mb-2 hi-text hidden">चेक-आउट तिथि</label>
+                            <input type="date" id="book-check-out" class="w-full px-4 py-3 border border-accent-light dark:border-accent-dark rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-light dark:focus:ring-accent-dark bg-dark-light dark:bg-dark-dark text-white">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="book-adults" class="block text-sm font-medium mb-2 en-text">Adults</label>
+                            <label for="book-adults" class="block text-sm font-medium mb-2 hi-text hidden">वयस्क</label>
+                            <select id="book-adults" class="w-full px-4 py-3 border border-accent-light dark:border-accent-dark rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-light dark:focus:ring-accent-dark bg-dark-light dark:bg-dark-dark text-white">
+                                <option value="1" class="en-text">1 Adult</option>
+                                <option value="1" class="hi-text hidden">1 वयस्क</option>
+                                <option value="2" class="en-text">2 Adults</option>
+                                <option value="2" class="hi-text hidden">2 वयस्क</option>
+                                <option value="3" class="en-text">3 Adults</option>
+                                <option value="3" class="hi-text hidden">3 वयस्क</option>
+                                <option value="4" class="en-text">4 Adults</option>
+                                <option value="4" class="hi-text hidden">4 वयस्क</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="book-room-type" class="block text-sm font-medium mb-2 en-text">Room Type</label>
+                            <label for="book-room-type" class="block text-sm font-medium mb-2 hi-text hidden">कमरे का प्रकार</label>
+                            <select id="book-room-type" class="w-full px-4 py-3 border border-accent-light dark:border-accent-dark rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-light dark:focus:ring-accent-dark bg-dark-light dark:bg-dark-dark text-white">
+                                <option value="standard" class="en-text">Cozy Haven Room</option>
+                                <option value="standard" class="hi-text hidden">आरामदायक हेवन रूम</option>
+                                <option value="deluxe" class="en-text">Spacious Serenity Suite</option>
+                                <option value="deluxe" class="hi-text hidden">विशाल सेरेनिटी सुइट</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-accent-light dark:bg-accent-dark hover:bg-white dark:hover:bg-gray-200 text-dark-light dark:text-dark-dark font-medium py-4 px-6 rounded-lg transition shadow-lg hover:shadow-xl en-text">
+                        CHECK AVAILABILITY
+                    </button>
+                    <button type="submit" class="w-full bg-accent-light dark:bg-accent-dark hover:bg-white dark:hover:bg-gray-200 text-dark-light dark:text-dark-dark font-medium py-4 px-6 rounded-lg transition shadow-lg hover:shadow-xl hi-text hidden">
+                        उपलब्धता जांचें
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark-light dark:bg-dark-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div>
+                    <h3 class="font-serif text-xl font-bold mb-6 flex items-center">
+                        <span class="text-2xl mr-2">🏡</span>
+                        <span class="en-text">Kingsukh Guest House</span>
+                        <span class="hi-text hidden">किंगसुख गेस्ट हाउस</span>
+                    </h3>
+                    <p class="text-accent-light dark:text-accent-dark mb-6 en-text">Discover a world of comfort, luxury, and adventure as you explore our curated selection of hotels, making every moment of your getaway truly extraordinary.</p>
+                    <p class="text-accent-light dark:text-accent-dark mb-6 hi-text hidden">आराम, विलासिता और साहसिक कार्य की एक दुनिया की खोज करें क्योंकि आप हमारे चयनित होटलों का अन्वेषण करते हैं, अपने गेटअवे के हर पल को वास्तव में असाधारण बनाते हैं।</p>
+                    <a href="#book" class="inline-block bg-primary-light dark:bg-primary-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-dark-light dark:hover:text-dark-dark text-white px-6 py-2 rounded-md text-sm font-medium transition shadow hover:shadow-lg en-text">
+                        BOOK NOW
+                    </a>
+                    <a href="#book" class="inline-block bg-primary-light dark:bg-primary-dark hover:bg-accent-light dark:hover:bg-accent-dark hover:text-dark-light dark:hover:text-dark-dark text-white px-6 py-2 rounded-md text-sm font-medium transition shadow hover:shadow-lg hi-text hidden">
+                        बुक करें
+                    </a>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-lg mb-6 en-text">QUICK LINKS</h4>
+                    <h4 class="font-medium text-lg mb-6 hi-text hidden">त्वरित लिंक</h4>
+                    <ul class="space-y-3 text-accent-light dark:text-accent-dark">
+                        <li><a href="#home" class="hover:text-white transition flex items-center en-text">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Home
+                        </a></li>
+                        <li><a href="#home" class="hover:text-white transition flex items-center hi-text hidden">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>होम
+                        </a></li>
+                        <li><a href="#about" class="hover:text-white transition flex items-center en-text">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>About
+                        </a></li>
+                        <li><a href="#about" class="hover:text-white transition flex items-center hi-text hidden">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>हमारे बारे में
+                        </a></li>
+                        <li><a href="#rooms" class="hover:text-white transition flex items-center en-text">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Rooms
+                        </a></li>
+                        <li><a href="#rooms" class="hover:text-white transition flex items-center hi-text hidden">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>कमरे
+                        </a></li>
+                        <li><a href="#gallery" class="hover:text-white transition flex items-center en-text">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Gallery
+                        </a></li>
+                        <li><a href="#gallery" class="hover:text-white transition flex items-center hi-text hidden">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>गैलरी
+                        </a></li>
+                        <li><a href="#contact" class="hover:text-white transition flex items-center en-text">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Contact
+                        </a></li>
+                        <li><a href="#contact" class="hover:text-white transition flex items-center hi-text hidden">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>संपर्क
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-lg mb-6 en-text">OUR SERVICES</h4>
+                    <h4 class="font-medium text-lg mb-6 hi-text hidden">हमारी सेवाएं</h4>
+                    <ul class="space-y-3 text-accent-light dark:text-accent-dark">
+                        <li><a href="#" class="hover:text-white transition flex items-center en-text">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Concierge Assistance
+                        </a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center hi-text hidden">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>कॉन्सिएर्ज सहायता
+                        </a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center en-text">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Flexible Booking Options
+                        </a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center hi-text hidden">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>लचीली बुकिंग विकल्प
+                        </a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center en-text">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Airport Transfers
+                        </a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center hi-text hidden">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>एयरपोर्ट ट्रांसफर
+                        </a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center en-text">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>Wellness & Recreation
+                        </a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center hi-text hidden">
+                            <i class="fas fa-chevron-right text-xs mr-2"></i>वेलनेस और मनोरंजन
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-lg mb-6 en-text">CONTACT US</h4>
+                    <h4 class="font-medium text-lg mb-6 hi-text hidden">हमसे संपर्क करें</h4>
+                    <ul class="space-y-3 text-accent-light dark:text-accent-dark">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-sm"></i>
+                            <span>Beside Barshal Water Tank, Manpur, Barhanti, West Bengal 723156</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-sm"></i>
+                            <span>kkghosh0099@gmail.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-3 text-sm"></i>
+                            <span>+91 9007062180</span>
+                        </li>
+                        <li class="flex space-x-4 mt-6">
+                            <a href="#" class="social-icon">
+                                <img src="facebook.png" alt="Facebook" class="h-6 w-6">
+                            </a>
+                            <a href="#" class="social-icon">
+                                <img src="instagram.png" alt="Instagram" class="h-6 w-6">
+                            </a>
+                            <a href="#" class="social-icon">
+                                <img src="youtube.png" alt="YouTube" class="h-6 w-6">
+                            </a>
+                            <a href="#" class="social-icon">
+                                <img src="twitter.png" alt="Twitter" class="h-6 w-6">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-primary-light/30 dark:border-primary-dark/30 mt-12 pt-8 text-center text-accent-light dark:text-accent-dark">
+                <p class="en-text">Copyright © 2024 Kingsukh Guest House. All rights reserved.</p>
+                <p class="hi-text hidden">कॉपीराइट © 2024 किंगसुख गेस्ट हाउस। सर्वाधिकार सुरक्षित।</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#home" id="back-to-top" class="fixed bottom-8 right-8 bg-primary-light dark:bg-primary-dark text-white p-3 rounded-full shadow-lg hover:bg-dark-light dark:hover:bg-dark-dark transition opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <div id="login-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white dark:bg-dark-light rounded-xl p-8 max-w-md w-full mx-4 animate-slide-up">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-serif text-2xl font-bold text-text-light dark:text-text-dark en-text">Login to Your Account</h3>
+                <h3 class="font-serif text-2xl font-bold text-text-light dark:text-text-dark hi-text hidden">अपने अकाउंट में लॉगिन करें</h3>
+                <button id="close-login" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="space-y-4">
+                <div>
+                    <label for="login-email" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Email Address</label>
+                    <label for="login-email" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">ईमेल पता</label>
+                    <input type="email" id="login-email" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Password</label>
+                    <label for="login-password" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">पासवर्ड</label>
+                    <input type="password" id="login-password" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="remember-me" class="h-4 w-4 text-primary-light dark:text-primary-dark focus:ring-primary-light dark:focus:ring-primary-dark border-gray-300 dark:border-gray-600 rounded">
+                        <label for="remember-me" class="ml-2 block text-sm text-text-light dark:text-text-dark en-text">Remember me</label>
+                        <label for="remember-me" class="ml-2 block text-sm text-text-light dark:text-text-dark hi-text hidden">मुझे याद रखें</label>
+                    </div>
+                    <a href="#forgot-password" class="text-sm text-primary-light dark:text-primary-dark hover:underline en-text">Forgot password?</a>
+                    <a href="#forgot-password" class="text-sm text-primary-light dark:text-primary-dark hover:underline hi-text hidden">पासवर्ड भूल गए?</a>
+                </div>
+                <button type="submit" class="w-full bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-lg font-medium transition shadow-lg hover:shadow-xl en-text">
+                    LOGIN
+                </button>
+                <button type="submit" class="w-full bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-lg font-medium transition shadow-lg hover:shadow-xl hi-text hidden">
+                    लॉगिन
+                </button>
+                <div class="text-center text-sm text-text-light dark:text-text-dark en-text">
+                    Don't have an account? <a href="#signup" class="text-primary-light dark:text-primary-dark hover:underline font-medium switch-to-signup">Sign up</a>
+                </div>
+                <div class="text-center text-sm text-text-light dark:text-text-dark hi-text hidden">
+                    अकाउंट नहीं है? <a href="#signup" class="text-primary-light dark:text-primary-dark hover:underline font-medium switch-to-signup">साइन अप</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white dark:bg-dark-light rounded-xl p-8 max-w-md w-full mx-4 animate-slide-up">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-serif text-2xl font-bold text-text-light dark:text-text-dark en-text">Create an Account</h3>
+                <h3 class="font-serif text-2xl font-bold text-text-light dark:text-text-dark hi-text hidden">अकाउंट बनाएं</h3>
+                <button id="close-signup" class="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="signup-first-name" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">First Name</label>
+                        <label for="signup-first-name" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">पहला नाम</label>
+                        <input type="text" id="signup-first-name" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                    </div>
+                    <div>
+                        <label for="signup-last-name" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Last Name</label>
+                        <label for="signup-last-name" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">उपनाम</label>
+                        <input type="text" id="signup-last-name" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                    </div>
+                </div>
+                <div>
+                    <label for="signup-email" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Email Address</label>
+                    <label for="signup-email" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">ईमेल पता</label>
+                    <input type="email" id="signup-email" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                </div>
+                <div>
+                    <label for="signup-password" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Password</label>
+                    <label for="signup-password" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">पासवर्ड</label>
+                    <input type="password" id="signup-password" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                </div>
+                <div>
+                    <label for="signup-confirm-password" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 en-text">Confirm Password</label>
+                    <label for="signup-confirm-password" class="block text-sm font-medium text-text-light dark:text-text-dark mb-2 hi-text hidden">पासवर्ड की पुष्टि करें</label>
+                    <input type="password" id="signup-confirm-password" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-dark-light">
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" id="terms" class="h-4 w-4 text-primary-light dark:text-primary-dark focus:ring-primary-light dark:focus:ring-primary-dark border-gray-300 dark:border-gray-600 rounded">
+                    <label for="terms" class="ml-2 block text-sm text-text-light dark:text-text-dark en-text">I agree to the <a href="#terms" class="text-primary-light dark:text-primary-dark hover:underline">Terms & Conditions</a></label>
+                    <label for="terms" class="ml-2 block text-sm text-text-light dark:text-text-dark hi-text hidden">मैं <a href="#terms" class="text-primary-light dark:text-primary-dark hover:underline">नियम और शर्तें</a> से सहमत हूँ</label>
+                </div>
+                <button type="submit" class="w-full bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-lg font-medium transition shadow-lg hover:shadow-xl en-text">
+                    SIGN UP
+                </button>
+                <button type="submit" class="w-full bg-primary-light dark:bg-primary-dark hover:bg-dark-light dark:hover:bg-dark-dark text-white px-6 py-3 rounded-lg font-medium transition shadow-lg hover:shadow-xl hi-text hidden">
+                    साइन अप
+                </button>
+                <div class="text-center text-sm text-text-light dark:text-text-dark en-text">
+                    Already have an account? <a href="#login" class="text-primary-light dark:text-primary-dark hover:underline font-medium switch-to-login">Login</a>
+                </div>
+                <div class="text-center text-sm text-text-light dark:text-text-dark hi-text hidden">
+                    पहले से अकाउंट है? <a href="#login" class="text-primary-light dark:text-primary-dark hover:underline font-medium switch-to-login">लॉगिन</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
